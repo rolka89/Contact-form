@@ -1,0 +1,252 @@
+:root {
+  --green-200: hsl(148, 38%, 91%);
+  --green-600: hsl(169, 82%, 27%);
+  --red: hsl(0, 66%, 54%);
+  --white: hsl(0, 0%, 100%);
+  --grey-500: hsl(186, 15%, 59%);
+  --grey-900: hsl(187, 24%, 22%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Karla', sans-serif;
+  font-size: 16px;
+  background-color: var(--green-200);
+  color: var(--grey-900);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.form-container {
+  background-color: var(--white);
+  width: 100%;
+  max-width: 740px;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+}
+
+.form-container h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+  color: var(--grey-900);
+}
+
+.form-row {
+  margin-bottom: 24px;
+}
+
+.split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+fieldset.form-group {
+  border: none;
+}
+
+label, legend {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: var(--grey-900);
+}
+
+.required {
+  color: var(--green-600);
+  margin-left: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 14px 20px;
+  border: 1px solid var(--grey-500);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: var(--grey-900);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+textarea:hover,
+.radio-card:hover {
+  border-color: var(--green-600);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 1px var(--green-600);
+}
+
+.radio-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--grey-500);
+  border-radius: 8px;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--green-600);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.radio-card:has(input[type="radio"]:checked) {
+  background-color: var(--green-200);
+  border-color: var(--green-600);
+}
+
+.checkbox-wrapper {
+  margin-top: 32px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.submit-btn {
+  width: 100%;
+  background-color: var(--green-600);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  padding: 16px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 16px;
+}
+
+.submit-btn:hover,
+.submit-btn:focus-visible {
+  background-color: var(--grey-900);
+  outline: none;
+}
+
+.error-message {
+  color: var(--red);
+  font-size: 0.875rem;
+  margin-top: 8px;
+  display: none; 
+}
+
+.form-group.invalid input,
+.form-group.invalid textarea {
+  border-color: var(--red);
+}
+
+.form-group.invalid .error-message {
+  display: block;
+}
+
+.toast-success {
+  position: fixed;
+  top: 24px;
+  background-color: var(--grey-900);
+  color: var(--white);
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 450px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.toast-success.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.toast-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.toast-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.toast-success p {
+  color: var(--green-200);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .form-container {
+    padding: 24px;
+  }
+  
+  .split-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .checkbox-container {
+    gap: 12px;
+  }
+}
+
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  margin-top: 40px;
+  color: var(--grey-900);
+}
+.attribution a {
+  color: var(--green-600);
+  font-weight: 700;
+  text-decoration: none;
+}
+.attribution a:hover {
+  text-decoration: underline;
+}

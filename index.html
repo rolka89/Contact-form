@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Frontend Mentor | Contact Form</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="toast-success" id="successToast" role="alert" aria-live="assertive">
+    <div class="toast-header">
+      <img src="./assets/images/icon-success.svg" alt="" aria-hidden="true">
+      <h2>Message Sent!</h2>
+    </div>
+    <p>Thanks for completing the form. We'll be in touch soon!</p>
+  </div>
+
+  <main class="form-container">
+    <h1>Contact Us</h1>
+
+    <form novalidate id="contactForm">
+      
+      <div class="form-row split-row">
+        <div class="form-group">
+          <label for="firstName">First Name <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="firstName" name="firstName" required aria-describedby="firstNameError">
+          <span class="error-message" id="firstNameError">This field is required</span>
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="lastName" name="lastName" required aria-describedby="lastNameError">
+          <span class="error-message" id="lastNameError">This field is required</span>
+        </div>
+      </div>
+
+      <div class="form-group form-row">
+        <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+        <input type="email" id="email" name="email" required aria-describedby="emailError">
+        <span class="error-message" id="emailError">Please enter a valid email address</span>
+      </div>
+
+      <fieldset class="form-group form-row">
+        <legend>Query Type <span class="required" aria-hidden="true">*</span></legend>
+        
+        <div class="radio-group split-row">
+          <label class="radio-card" for="queryGeneral">
+            <input type="radio" id="queryGeneral" name="queryType" value="general" required>
+            <span>General Enquiry</span>
+          </label>
+
+          <label class="radio-card" for="querySupport">
+            <input type="radio" id="querySupport" name="queryType" value="support" required>
+            <span>Support Request</span>
+          </label>
+        </div>
+        <span class="error-message" id="queryTypeError">Please select a query type</span>
+      </fieldset>
+
+      <div class="form-group form-row">
+        <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" rows="5" required aria-describedby="messageError"></textarea>
+        <span class="error-message" id="messageError">This field is required</span>
+      </div>
+
+      <div class="form-group form-row checkbox-wrapper">
+        <label class="checkbox-container" for="consent">
+          <input type="checkbox" id="consent" name="consent" required aria-describedby="consentError">
+          <span class="checkbox-label">I consent to being contacted by the team <span class="required" aria-hidden="true">*</span></span>
+        </label>
+        <span class="error-message" id="consentError">To submit this form, please consent to being contacted</span>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit</button>
+
+    </form>
+  </main>
+  
+</body>
+</html>
